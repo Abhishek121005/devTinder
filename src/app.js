@@ -8,19 +8,35 @@ app.use("/user", (req, res, next) => {
   console.log("Handle the route user");
   next();
   res.send("RESPONSE!!")
-}, (req, res) => {
+}, (req, res, next) => {
   // Route handler 2
   console.log("Handling the 2 route");
-  res.send("Res2");
+  next();
+  // res.send("Res2");
+  
+}
+, (req, res, next) => {
+  // Route handler 3
+  console.log("Handling the 3 route");
+  // res.send("Res3");
+  next();
+
+}
+, (req, res, next) => {
+  // Route handler 4
+  console.log("Handling the 4 route");
+  // res.send("Res4");
+  next();
+  
+}
+, (req, res, next) => {
+  // Route handler 5
+  console.log("Handling the 5 route");
+  // next();  ///////////////////////////////
+  // res.send("Res5");
+  
 });   
  
-
- 
-
-
-
-
-
   app.listen(3000, () => {
     console.log("Server running successfull....")
   });
