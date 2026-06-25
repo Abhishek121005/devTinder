@@ -7,7 +7,7 @@ app.use("/user", (req, res, next) => {
   // res.send("Route Handler 1");
   console.log("Handle the route user");
   next();
-  res.send("RESPONSE!!")
+  // res.send("RESPONSE!!")
 }, (req, res, next) => {
   // Route handler 2
   console.log("Handling the 2 route");
@@ -18,8 +18,8 @@ app.use("/user", (req, res, next) => {
 , (req, res, next) => {
   // Route handler 3
   console.log("Handling the 3 route");
-  // res.send("Res3");
   next();
+  // res.send("Res3");
 
 }
 , (req, res, next) => {
@@ -32,8 +32,8 @@ app.use("/user", (req, res, next) => {
 , (req, res, next) => {
   // Route handler 5
   console.log("Handling the 5 route");
-  // next();  ///////////////////////////////
-  // res.send("Res5");
+  next();  ///////////////////////////////
+  res.send("Res5");
   
 });   
  
