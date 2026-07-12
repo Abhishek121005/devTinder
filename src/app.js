@@ -2,41 +2,20 @@ const express = require('express');
 
 const app = express();
 
-app.use("/user", (req, res, next) => {
-  //Route Handler
-  // res.send("Route Handler 1");
-  console.log("Handle the route user");
-  next();
-  // res.send("RESPONSE!!")
-}, (req, res, next) => {
-  // Route handler 2
-  console.log("Handling the 2 route");
-  next();
-  // res.send("Res2");
-  
-}
-, (req, res, next) => {
-  // Route handler 3
-  console.log("Handling the 3 route");
-  next();
-  // res.send("Res3");
+// app.use("/", (req, res, next) => {
+//   // res.send("Handling / route");             ///MIDDLEWARES
+//   next(); 
+// })
 
-}
-, (req, res, next) => {
-  // Route handler 4
-  console.log("Handling the 4 route");
-  // res.send("Res4");
-  next();
+app.get("/admin/getAllData", (req, res) =>{
+res.send("GET THE ALL DATA");
+});
   
-}
-, (req, res, next) => {
-  // Route handler 5
-  console.log("Handling the 5 route");
-  next();  ///////////////////////////////
-  res.send("Res5");
-  
-});   
- 
+app.get("/admin/DeleteData", (req, res) =>{
+  res.send("DELETING THE  DATA");
+  });
+    
+
   app.listen(3000, () => {
     console.log("Server running successfull....")
   });
