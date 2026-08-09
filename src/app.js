@@ -25,6 +25,32 @@ app.post('/signup', async (req, res, next) =>{
    }
 });
 
+// app.get("/users", async (req, res) =>{
+// const userEmail = req.body.emailId;
+// try{
+
+//    const users =  await User.find({ emaild: userEmail});
+
+//    if(users.length === 0){
+//     res.status(404).send("User not found");
+//    }
+//    res.send(users);
+
+
+// } catch(err){
+//     res.status(400).send("something went wrong");
+// }
+// })
+
+app.get('/feed', async (req, res) =>{
+     try{
+       const users = await User.find({});
+     res.send(users);
+     }
+     catch(err){
+        res.status(400).send("something went wrong");
+     }
+})
 
 connectDB();
 
