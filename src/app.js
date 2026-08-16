@@ -9,38 +9,67 @@ const User = require("./models/user");
 
 app.use(express.json());
 
-app.post('/signup', async (req, res, next) =>{
 
+app.post("/signup", async (req, res) => {
+    console.log("🔥 SIGNUP ROUTE HIT");
+    console.log("Body:", req.body);
 
-    console.log(req.body);
-   
+    try {
+        const user = new User(req.body);
 
-    const user = new User(req.body);
+        await user.save();
 
-   try{ await user.save();
+        console.log("✅ USER SAVED");
 
-    res.send("User added successfully");
-   }catch (err){
-    res.status(400).send("Error saving the user: " + err.message);
-   }
+        res.send("User added successfully");
+    } catch (err) {
+        console.error("❌ ERROR:", err);
+        res.status(400).send(err.message);
+    }
 });
 
-// app.get("/users", async (req, res) =>{
-// const userEmail = req.body.emailId;
-// try{
+app.get("/users", async (req, res) =>{
+const userEmail = req.body.emailId;
+try{
 
-//    const users =  await User.find({ emaild: userEmail});
+   const users =  await User.find({ emaild: userEmail});
 
-//    if(users.length === 0){
-//     res.status(404).send("User not found");
-//    }
-//    res.send(users);
+   if(users.length === 0){
+    res.status(404).send("User not found");
+   }
+   res.send(users);
 
 
-// } catch(err){
-//     res.status(400).send("something went wrong");
-// }
-// })
+} catch(err){
+    res.status(400).send("something went wrong");
+}
+})
+
+app.patch("/users/:userId", async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const { emailId } = req.body;
+  
+      const updatedUser = await User.findByIdAndUpdate(
+        userId,
+        { emailId: emailId },
+        { new: true, runValidators: true }
+      );
+  
+      if (!updatedUser) {
+        return res.status(404).send("User not found");
+      }
+  
+      res.send({
+        message: "User updated successfully",
+        user: updatedUser
+      });
+  
+    } catch (err) {
+      console.error(err);
+      res.status(400).send(err.message);
+    }
+  });
 
 app.get('/feed', async (req, res) =>{
      try{
